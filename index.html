@@ -37,28 +37,14 @@
 
     $("button").click(function(){
 
-        const t = Number($('#temp').val()); // celsius
+        const t = Number($('#temp').val());
         const u = $('#unit').val();
-
-        // เรียก function เดียว
         if(!validateTemperature(t)) return;
 
-        let t1, u1;
+        
+        const result = convertTemperature(t, u);
 
-        if(u == "F"){
-            t1 = t * (9/5) + 32;
-            u1 = "Fahrenheit";
-        }
-        else if(u == "K"){
-            t1 = t + 273.15;
-            u1 = "Kelvin";
-        }
-        else if(u == "R"){
-            t1 = t * (4/5);
-            u1 = "Réaumur";
-        }
-
-        alert(`Temperature is ${t1} in ${u1}`);
+        alert(`Temperature is ${result.value} in ${result.unit}`);
     });
 
 });
@@ -78,6 +64,27 @@ function validateTemperature(t){
     }
 
     return true;
+}
+
+
+function convertTemperature(t, u){
+
+    let value, unit;
+
+    if(u == "F"){
+        value = t * (9/5) + 32;
+        unit = "Fahrenheit";
+    }
+    else if(u == "K"){
+        value = t + 273.15;
+        unit = "Kelvin";
+    }
+    else{
+        value = t * (4/5);
+        unit = "Réaumur";
+    }
+
+    return { value, unit };
 }
 
 	</script>
